@@ -1,0 +1,39 @@
+diff --git a/string.c b/string.c
+index 9d4f6f8..9c4a9da 100644
+--- a/string.c
++++ b/string.c
+@@ -2182,6 +2182,26 @@ rb_str_length(VALUE str)
+     return LONG2NUM(str_strlen(str, NULL));
+ }
+ 
++/*
++ *  call-seq:
++ *    puts_v -> nil
++ *
++ *  Writes the inspected Hash <tt>{string: self, length: length}</tt>
++ *  and a newline to <tt>$stdout</tt>.
++ */
++static VALUE
++rb_str_puts_v(VALUE str)
++{
++    VALUE hash = rb_hash_new();
++    VALUE output;
++
++    rb_hash_aset(hash, ID2SYM(rb_intern("string")), str);
++    rb_hash_aset(hash, ID2SYM(rb_intern("length")), rb_str_length(str));
++    output = rb_inspect(hash);
++    rb_io_puts(1, &output, rb_stdout);
++    return Qnil;
++}
++
+ /*
+  *  call-seq:
+  *    bytesize -> integer
+@@ -12387,6 +12407,7 @@ Init_String(void)
+     rb_define_method(rb_cString, "[]=", rb_str_aset_m, -1);
+     rb_define_method(rb_cString, "insert", rb_str_insert, 2);
+     rb_define_method(rb_cString, "length", rb_str_length, 0);
++    rb_define_method(rb_cString, "puts_v", rb_str_puts_v, 0);
+     rb_define_method(rb_cString, "size", rb_str_length, 0);
+     rb_define_method(rb_cString, "bytesize", rb_str_bytesize, 0);
+     rb_define_method(rb_cString, "empty?", rb_str_empty, 0);

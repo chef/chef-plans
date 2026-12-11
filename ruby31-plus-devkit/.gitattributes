@@ -1,0 +1,3 @@
+build-native.sh text eol=lf
+# Unified diffs require a space prefix on blank context lines.
+patches/*.patch text eol=lf whitespace=-blank-at-eol

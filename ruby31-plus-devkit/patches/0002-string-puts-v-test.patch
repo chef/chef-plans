@@ -1,0 +1,24 @@
+diff --git a/test/ruby/test_string.rb b/test/ruby/test_string.rb
+index 6c00aa1..206edc0 100644
+--- a/test/ruby/test_string.rb
++++ b/test/ruby/test_string.rb
+@@ -62,6 +62,19 @@ class TestString < Test::Unit::TestCase
+     assert_equal(Encoding::EUC_JP, S("", capacity: 1000, encoding: "euc-jp").encoding)
+   end
+ 
++  def test_puts_v
++    ["hello", "", "\u00e9\u{1f600}", "a\"b\n"].each do |value|
++      str = S(value).freeze
++      expected = {string: str, length: str.length}.inspect + "\n"
++      assert_output(expected, "") { assert_nil(str.puts_v) }
++      assert_equal(value, str)
++    end
++  end
++
++  def test_puts_v_is_native
++    assert_nil(String.instance_method(:puts_v).source_location)
++  end
++
+   def test_initialize
+     str = S("").freeze
+     assert_equal("", str.__send__(:initialize))
