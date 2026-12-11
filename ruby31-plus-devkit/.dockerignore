@@ -1,0 +1,7 @@
+results
+verification-results
+*.hart
+*.log
+.env
+.env.*
+.git
